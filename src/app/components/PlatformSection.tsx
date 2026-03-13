@@ -11,7 +11,7 @@ const platforms = [
     detail: "通过会员平台，管理您的定制订单与命理报告档案，记录每一次能量旅程。",
     status: "active",
     statusText: "立即加入",
-    href: "#",
+    href: "https://vip.planet077.com",
     icon: "M",
   },
   {
@@ -23,7 +23,7 @@ const platforms = [
     detail: "结合命理算法与水晶能量数据库，为您精准推荐与命格最相契合的矿石配方。",
     status: "active",
     statusText: "开始测试",
-    href: "#",
+    href: "https://wuxing-tools.pages.dev/",
     icon: "五",
   },
   {
