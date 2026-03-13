@@ -1,26 +1,17 @@
+import { useTranslation } from "react-i18next";
+
 const DESTINY_IMG =
   "https://images.unsplash.com/photo-1706544898657-03261b19c21d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhc3Ryb2xvZ3klMjBudW1lcm9sb2d5JTIwY2VsZXN0aWFsJTIwY2hhcnQlMjBkYXJrfGVufDF8fHx8MTc3MzM4OTM1MHww&ixlib=rb-4.1.0&q=80&w=1080";
 
-const services = [
-  {
-    title: "八字命盘解读",
-    desc: "以出生年月日时为据，解析天干地支与五行格局，洞察命格走势与潜在能量密码。",
-  },
-  {
-    title: "紫微斗数",
-    desc: "运用传统紫微斗数体系，绘制个人命盘，精准分析人生格局、事业、感情与财运走向。",
-  },
-  {
-    title: "水晶能量配伍",
-    desc: "结合命理分析结果，为客户提供专业的水晶能量配伍建议，以矿石能量辅助命运调和。",
-  },
-  {
-    title: "年运流年分析",
-    desc: "依据当年太岁与命盘互动，分析年度运势重点，提供趋吉避凶的实用指引。",
-  },
-];
-
 export function DestinySection() {
+  const { t } = useTranslation();
+
+  const services = [
+    { title: t("destiny.svc1Title"), desc: t("destiny.svc1Desc") },
+    { title: t("destiny.svc2Title"), desc: t("destiny.svc2Desc") },
+    { title: t("destiny.svc3Title"), desc: t("destiny.svc3Desc") },
+    { title: t("destiny.svc4Title"), desc: t("destiny.svc4Desc") },
+  ];
   return (
     <section
       id="destiny"
@@ -89,10 +80,10 @@ export function DestinySection() {
                 marginBottom: "1.5rem",
               }}
             >
-              命理学
+              {t("destiny.title")}
               <br />
               <span style={{ color: "#C9A84C", fontStyle: "italic" }}>
-                洞见命运之道
+                {t("destiny.titleAccent")}
               </span>
             </h2>
 
@@ -107,7 +98,7 @@ export function DestinySection() {
                 marginBottom: "2rem",
               }}
             >
-              命理学并非束缚，而是一面镜子——帮助你看清自身的能量格局，顺势而为，在人生的洪流中找到属于自己的航道。
+              {t("destiny.body1")}
             </p>
 
             <p
@@ -121,7 +112,7 @@ export function DestinySection() {
                 marginBottom: "3rem",
               }}
             >
-              Lux Anima 的命理服务融合传统东方玄学与现代能量观念，为您提供深度个人化的解读体验，并将命理洞见直接转化为水晶能量的具体配伍方案。
+              {t("destiny.body2")}
             </p>
 
             <button
@@ -148,7 +139,7 @@ export function DestinySection() {
                 el.style.color = "#C9A84C";
               }}
             >
-              预约命理咨询
+              {t("destiny.cta")}
             </button>
           </div>
 

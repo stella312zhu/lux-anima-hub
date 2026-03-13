@@ -1,38 +1,39 @@
+import { useTranslation } from "react-i18next";
+
 const BRACELET_IMG =
   "https://images.unsplash.com/photo-1546956923-f6ba9089ccde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjcnlzdGFsJTIwYnJhY2VsZXQlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwxfHx8fDE3NzMzODkzNDZ8MA&ixlib=rb-4.1.0&q=80&w=1080";
 
 const JEWELRY_IMG =
   "https://images.unsplash.com/photo-1758995115659-06a6cb5787eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBqZXdlbHJ5JTIwZ29sZCUyMGJsYWNrJTIwZWxlZ2FudHxlbnwxfHx8fDE3NzMzODkzNTB8MA&ixlib=rb-4.1.0&q=80&w=1080";
 
-const collections = [
-  {
-    tag: "脉轮系列",
-    tagEn: "Chakra Collection",
-    title: "七脉轮能量",
-    subtitle: "平衡身心，唤醒内在光芒",
-    desc: "以七大脉轮体系为设计蓝图，对应根轮至顶轮的不同能量层级，精选特定矿石进行能量搭配，帮助佩戴者达成身心灵的深度平衡。",
-    stones: ["红碧玺", "橙月光石", "虎眼石", "绿幽灵", "海蓝宝", "蓝宝石", "紫水晶"],
-    img: BRACELET_IMG,
-  },
-  {
-    tag: "五行系列",
-    tagEn: "Five Elements Collection",
-    title: "五行流转之韵",
-    subtitle: "顺应天道，调和命格能量",
-    desc: "依据东方五行理论——金、木、水、火、土——结合客户的生辰八字与命盘信息，定制专属五行补益配石方案，于方寸之间承载宇宙运行的秩序。",
-    stones: ["白水晶", "绿松石", "海蓝宝", "红玛瑙", "黄虎眼"],
-    img: JEWELRY_IMG,
-  },
-];
-
 export function CraftsmanshipSection() {
+  const { t } = useTranslation();
+
+  const collections = [
+    {
+      tag: t("craftsmanship.chakraTag"),
+      tagEn: t("craftsmanship.chakraTagEn"),
+      title: t("craftsmanship.chakraTitle"),
+      subtitle: t("craftsmanship.chakraSubtitle"),
+      desc: t("craftsmanship.chakraDesc"),
+      stones: t("craftsmanship.chakraStones").split(","),
+      img: BRACELET_IMG,
+    },
+    {
+      tag: t("craftsmanship.wuxingTag"),
+      tagEn: t("craftsmanship.wuxingTagEn"),
+      title: t("craftsmanship.wuxingTitle"),
+      subtitle: t("craftsmanship.wuxingSubtitle"),
+      desc: t("craftsmanship.wuxingDesc"),
+      stones: t("craftsmanship.wuxingStones").split(","),
+      img: JEWELRY_IMG,
+    },
+  ];
+
   return (
     <section
       id="craftsmanship"
-      style={{
-        background: "#0a0909",
-        position: "relative",
-      }}
+      style={{ background: "#0a0909", position: "relative" }}
       className="py-32 px-8"
     >
       {/* Background texture */}
@@ -81,8 +82,8 @@ export function CraftsmanshipSection() {
             marginBottom: "4rem",
           }}
         >
-          高级定制
-          <span style={{ color: "#C9A84C" }}> 水晶手串</span>
+          {t("craftsmanship.heading")}
+          <span style={{ color: "#C9A84C" }}> {t("craftsmanship.headingAccent")}</span>
         </h2>
 
         {/* Collections */}
@@ -90,20 +91,10 @@ export function CraftsmanshipSection() {
           {collections.map((col, idx) => (
             <div
               key={col.tag}
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                idx % 2 === 1 ? "lg:flex-row-reverse" : ""
-              }`}
-              style={{
-                flexDirection: idx % 2 === 1 ? "row-reverse" : "row",
-              }}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
             >
               {/* Image */}
-              <div
-                style={{
-                  order: idx % 2 === 1 ? 2 : 1,
-                  position: "relative",
-                }}
-              >
+              <div style={{ order: idx % 2 === 1 ? 2 : 1, position: "relative" }}>
                 <img
                   src={col.img}
                   alt={col.title}
@@ -240,7 +231,7 @@ export function CraftsmanshipSection() {
                       marginBottom: "0.75rem",
                     }}
                   >
-                    常用矿石
+                    {t("craftsmanship.stonesLabel")}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {col.stones.map((stone) => (
@@ -287,7 +278,7 @@ export function CraftsmanshipSection() {
                     el.style.color = "#C9A84C";
                   }}
                 >
-                  预约定制咨询
+                  {t("craftsmanship.cta")}
                 </button>
               </div>
             </div>

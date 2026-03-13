@@ -1,31 +1,35 @@
-const footerLinks = [
-  {
-    heading: "产品与服务",
-    links: [
-      { label: "脉轮水晶系列", href: "#craftsmanship" },
-      { label: "五行水晶系列", href: "#craftsmanship" },
-      { label: "命理咨询", href: "#destiny" },
-      { label: "高级定制", href: "#craftsmanship" },
-    ],
-  },
-  {
-    heading: "数字平台",
-    links: [
-      { label: "会员中心", href: "#platform" },
-      { label: "五行测试", href: "#platform" },
-      { label: "MBTI 小程序（即将上线）", href: "#platform" },
-    ],
-  },
-  {
-    heading: "关于品牌",
-    links: [
-      { label: "品牌理念", href: "#about" },
-      { label: "联系我们", href: "#contact" },
-    ],
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export function Footer() {
+  const { t } = useTranslation();
+
+  const footerLinks = [
+    {
+      heading: t("footer.col1"),
+      links: [
+        { label: t("footer.chakra"), href: "#craftsmanship" },
+        { label: t("footer.wuxingCrystal"), href: "#craftsmanship" },
+        { label: t("footer.destinyConsult"), href: "#destiny" },
+        { label: t("footer.customOrder"), href: "#craftsmanship" },
+      ],
+    },
+    {
+      heading: t("footer.col2"),
+      links: [
+        { label: t("footer.memberCenter"), href: "#platform" },
+        { label: t("footer.wuxingTest"), href: "#platform" },
+        { label: t("footer.mbtiApp"), href: "#platform" },
+      ],
+    },
+    {
+      heading: t("footer.col3"),
+      links: [
+        { label: t("footer.brandPhilosophy"), href: "#about" },
+        { label: t("footer.contactUs"), href: "#contact" },
+      ],
+    },
+  ];
+
   const scrollTo = (href: string) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -58,9 +62,9 @@ export function Footer() {
                 marginBottom: "0.5rem",
               }}
             >
-              开启您的
+              {t("footer.ctaTitle")}
               <span style={{ color: "#C9A84C", fontStyle: "italic" }}>
-                {" "}灵性之旅
+                {" "}{t("footer.ctaTitleAccent")}
               </span>
             </h2>
             <p
@@ -72,7 +76,7 @@ export function Footer() {
                 fontWeight: 300,
               }}
             >
-              预约一对一咨询，定制属于您的能量手串
+              {t("footer.ctaSubtitle")}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
@@ -101,7 +105,7 @@ export function Footer() {
                 el.style.color = "#080808";
               }}
             >
-              立即预约
+              {t("footer.book")}
             </button>
             <button
               style={{
@@ -128,7 +132,7 @@ export function Footer() {
                 el.style.color = "rgba(232,213,163,0.6)";
               }}
             >
-              微信咨询
+              {t("footer.wechat")}
             </button>
           </div>
         </div>
@@ -161,7 +165,7 @@ export function Footer() {
                   fontWeight: 300,
                 }}
               >
-                灵魂之光
+                {t("nav.subtitle")}
               </span>
             </div>
             <p
@@ -174,11 +178,10 @@ export function Footer() {
                 letterSpacing: "0.03em",
               }}
             >
-              以晶石为媒，以命理为镜，
+              {t("footer.tagline1")}
               <br />
-              照见内在之光，成就灵性生活美学。
+              {t("footer.tagline2")}
             </p>
-            {/* Decorative divider */}
             <div
               style={{
                 width: "40px",
@@ -274,7 +277,7 @@ export function Footer() {
               fontWeight: 300,
             }}
           >
-            &copy; 2025 Lux Anima. All rights reserved.
+            {t("footer.copyright")}
           </p>
           <p
             style={{

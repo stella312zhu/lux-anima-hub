@@ -1,25 +1,17 @@
+import { useTranslation } from "react-i18next";
+
 const CRYSTAL_IMG =
   "https://images.unsplash.com/photo-1665786533500-a1849261fb42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbWV0aHlzdCUyMGNyeXN0YWwlMjBoZWFsaW5nJTIwc3RvbmVzJTIwZGFya3xlbnwxfHx8fDE3NzMzODkzNDd8MA&ixlib=rb-4.1.0&q=80&w=1080";
 
-const pillars = [
-  {
-    num: "01",
-    title: "晶石甄选",
-    desc: "每一颗水晶皆经严格筛选，从产地到能量品质层层把关，确保为您呈现最纯粹的天然灵石。",
-  },
-  {
-    num: "02",
-    title: "命理定制",
-    desc: "融合脉轮体系与东方五行哲学，结合个人命理信息，为每位客户量身设计专属能量配置。",
-  },
-  {
-    num: "03",
-    title: "匠心工艺",
-    desc: "每一串手串均由工匠手工穿制，细节处理一丝不苟，将美学与灵性完美融合于方寸之间。",
-  },
-];
-
 export function AboutSection() {
+  const { t } = useTranslation();
+
+  const pillars = [
+    { num: "01", title: t("about.pillar1Title"), desc: t("about.pillar1Desc") },
+    { num: "02", title: t("about.pillar2Title"), desc: t("about.pillar2Desc") },
+    { num: "03", title: t("about.pillar3Title"), desc: t("about.pillar3Desc") },
+  ];
+
   return (
     <section
       id="about"
@@ -80,10 +72,10 @@ export function AboutSection() {
                 marginBottom: "2rem",
               }}
             >
-              灵性与奢华的
+              {t("about.heading1")}
               <br />
               <span style={{ color: "#C9A84C", fontStyle: "italic" }}>
-                极致交汇
+                {t("about.heading2")}
               </span>
             </h2>
             <p
@@ -97,7 +89,7 @@ export function AboutSection() {
                 marginBottom: "1.5rem",
               }}
             >
-              Lux Anima，拉丁语意为"灵魂之光"。我们相信，每个人都拥有独一无二的能量频率，而天然水晶正是这种频率最忠实的共鸣载体。
+              {t("about.intro1")}
             </p>
             <p
               style={{
@@ -109,7 +101,7 @@ export function AboutSection() {
                 fontWeight: 300,
               }}
             >
-              我们将西方脉轮体系与东方五行哲学融于一体，以命理学为蓝本，为每一位客户打造专属的高级定制水晶手串，让灵性力量以最优雅的形式陪伴日常。
+              {t("about.body")}
             </p>
           </div>
 

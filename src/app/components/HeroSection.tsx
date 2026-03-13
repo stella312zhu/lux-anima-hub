@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1618593422919-6652eb784310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxteXN0aWNhbCUyMGNlbGVzdGlhbCUyMGRhcmslMjBnb2xkJTIwbHV4dXJ5fGVufDF8fHx8MTc3MzM4OTM0N3ww&ixlib=rb-4.1.0&q=80&w=1080";
 
 export function HeroSection() {
+  const { t } = useTranslation();
   const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -83,7 +85,7 @@ export function HeroSection() {
           }}
           className="uppercase"
         >
-          高级定制水晶 · 命理玄学
+          {t("hero.eyebrow")}
         </p>
 
         {/* Brand name */}
@@ -146,7 +148,7 @@ export function HeroSection() {
             marginBottom: "1rem",
           }}
         >
-          以晶石为媒，以命理为镜
+          {t("hero.tagline")}
         </p>
         <p
           style={{
@@ -189,7 +191,7 @@ export function HeroSection() {
               el.style.color = "#C9A84C";
             }}
           >
-            探索水晶定制
+            {t("hero.cta1")}
           </button>
           <button
             onClick={() => scrollTo("#platform")}
@@ -216,7 +218,7 @@ export function HeroSection() {
               el.style.color = "rgba(232,213,163,0.6)";
             }}
           >
-            进入数字平台
+            {t("hero.cta2")}
           </button>
         </div>
       </div>

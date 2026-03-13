@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 const WUXING_IMG =
   "https://images.unsplash.com/photo-1763994683525-885156ac4aa4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmZW5nJTIwc2h1aSUyMGZpdmUlMjBlbGVtZW50cyUyMHdhdGVyJTIwZmlyZSUyMHdvb2R8ZW58MXx8fHwxNzczMzg5MzQ5fDA&ixlib=rb-4.1.0&q=80&w=1080";
 
@@ -5,42 +7,43 @@ const platforms = [
   {
     id: "membership",
     label: "Member",
-    title: "会员系统",
-    titleEn: "Membership",
-    desc: "专属会员体系，享受优先定制资格、命理咨询折扣与限量晶石优先选配权。",
-    detail: "通过会员平台，管理您的定制订单与命理报告档案，记录每一次能量旅程。",
+    titleKey: "platform.memberTitle",
+    titleEnKey: "platform.memberTitleEn",
+    descKey: "platform.memberDesc",
+    detailKey: "platform.memberDetail",
     status: "active",
-    statusText: "立即加入",
+    statusTextKey: "platform.memberCta",
     href: "https://vip.planet077.com",
     icon: "M",
   },
   {
     id: "wuxing",
     label: "Five Elements",
-    title: "五行测试",
-    titleEn: "Five Elements Test",
-    desc: "输入您的生辰信息，系统将自动解析您的五行命格，生成专属元素能量报告。",
-    detail: "结合命理算法与水晶能量数据库，为您精准推荐与命格最相契合的矿石配方。",
+    titleKey: "platform.wuxingTitle",
+    titleEnKey: "platform.wuxingTitleEn",
+    descKey: "platform.wuxingDesc",
+    detailKey: "platform.wuxingDetail",
     status: "active",
-    statusText: "开始测试",
+    statusTextKey: "platform.wuxingCta",
     href: "https://wuxing-tools.pages.dev/",
     icon: "五",
   },
   {
     id: "mbti",
     label: "MBTI",
-    title: "MBTI 小程序",
-    titleEn: "MBTI Mini Program",
-    desc: "与合作品牌联名打造，融合 MBTI 人格体系与水晶能量学，探索性格与矿石的内在共鸣。",
-    detail: "专为年轻一代设计的轻量化测试体验，以心理学为切入点，开启灵性探索之门。",
+    titleKey: "platform.mbtiTitle",
+    titleEnKey: "platform.mbtiTitleEn",
+    descKey: "platform.mbtiDesc",
+    detailKey: "platform.mbtiDetail",
     status: "coming",
-    statusText: "即将上线",
+    statusTextKey: "platform.mbtiCta",
     href: null,
     icon: "M·B",
   },
 ];
 
 export function PlatformSection() {
+  const { t } = useTranslation();
   return (
     <section
       id="platform"
@@ -95,8 +98,8 @@ export function PlatformSection() {
               letterSpacing: "0.04em",
             }}
           >
-            数字生态
-            <span style={{ color: "#C9A84C" }}> 平台</span>
+            {t("platform.title")}
+            <span style={{ color: "#C9A84C" }}> {t("platform.titleAccent")}</span>
           </h2>
           <p
             style={{
@@ -108,7 +111,7 @@ export function PlatformSection() {
               maxWidth: "320px",
             }}
           >
-            通过多维度数字工具，让灵性探索触手可及
+            {t("platform.subtitle")}
           </p>
         </div>
 
@@ -218,7 +221,7 @@ export function PlatformSection() {
                   marginBottom: "0.4rem",
                 }}
               >
-                {platform.title}
+                {t(platform.titleKey)}
               </h3>
               <p
                 style={{
@@ -230,7 +233,7 @@ export function PlatformSection() {
                   fontStyle: "italic",
                 }}
               >
-                {platform.titleEn}
+                {t(platform.titleEnKey)}
               </p>
 
               {/* Divider */}
@@ -258,7 +261,7 @@ export function PlatformSection() {
                   marginBottom: "0.8rem",
                 }}
               >
-                {platform.desc}
+                {t(platform.descKey)}
               </p>
               <p
                 style={{
@@ -271,7 +274,7 @@ export function PlatformSection() {
                   marginBottom: "2rem",
                 }}
               >
-                {platform.detail}
+                {t(platform.detailKey)}
               </p>
 
               {/* CTA */}
@@ -297,7 +300,7 @@ export function PlatformSection() {
                     (e.currentTarget as HTMLElement).style.gap = "8px";
                   }}
                 >
-                  {platform.statusText}
+                  {t(platform.statusTextKey)}
                   <span style={{ fontSize: "0.9rem" }}>→</span>
                 </a>
               ) : (
@@ -313,7 +316,7 @@ export function PlatformSection() {
                     textTransform: "uppercase",
                   }}
                 >
-                  {platform.statusText}
+                  {t(platform.statusTextKey)}
                 </div>
               )}
 
